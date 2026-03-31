@@ -50,7 +50,7 @@ export default function TodayView() {
   if (loading) {
     return (
       <div className="flex items-center justify-center pt-32">
-        <div className="text-warmgray-400 text-lg">Loading...</div>
+        <div className="text-ink-400 text-lg">Loading...</div>
       </div>
     );
   }
@@ -62,14 +62,16 @@ export default function TodayView() {
     <div className="space-y-4 fade-in">
       {/* Header */}
       <div className="text-center mb-6">
-        <h1 className="font-display text-2xl font-bold text-earth-800">
-          one<span className="text-sage-500">step</span>closer
+        <h1 className="font-display text-2xl font-bold text-ink-900 tracking-tight">
+          one<span className="text-accent-500">step</span>closer
         </h1>
-        <p className="text-warmgray-500 text-sm mt-1">{formatDate(date)}</p>
+        <p className="text-ink-400 text-sm mt-1">{formatDate(date)}</p>
         {streak > 0 && (
-          <p className="text-sm mt-2 text-sage-600 font-medium">
-            Day {streak} 🔥
-          </p>
+          <div className="inline-flex items-center gap-1.5 mt-2 px-3 py-1 rounded-full bg-coral-50 border border-coral-200/60">
+            <span className="text-sm text-coral-600 font-semibold">
+              Day {streak} 🔥
+            </span>
+          </div>
         )}
       </div>
 

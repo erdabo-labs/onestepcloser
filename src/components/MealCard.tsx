@@ -61,8 +61,8 @@ export default function MealCard({
   return (
     <div className="card slide-up" style={{ animationDelay: "0.1s" }}>
       <div className="flex items-center justify-between mb-3">
-        <h2 className="font-display font-semibold text-lg">🍽️ Meals</h2>
-        <span className="text-sm text-warmgray-400">
+        <h2 className="font-display font-semibold text-lg text-ink-800">🍽️ Meals</h2>
+        <span className="text-sm text-ink-400 font-medium">
           {mealsLogged > 0 ? `${mealsLogged} logged` : "Nothing yet"}
         </span>
       </div>
@@ -72,7 +72,7 @@ export default function MealCard({
           <div key={slot.id}>
             <div className="flex items-center gap-2 mb-1">
               <span className="text-sm">{slot.emoji}</span>
-              <span className="text-xs font-medium text-warmgray-500 uppercase tracking-wide">
+              <span className="text-xs font-semibold text-ink-400 uppercase tracking-wide">
                 {slot.label}
               </span>
             </div>
@@ -87,18 +87,18 @@ export default function MealCard({
                       value={editText}
                       onChange={(e) => setEditText(e.target.value)}
                       onKeyDown={(e) => e.key === "Enter" && handleUpdate()}
-                      className="flex-1 px-3 py-1.5 rounded-lg bg-warmgray-50 text-sm border-0 focus:ring-2 focus:ring-sage-300 outline-none"
+                      className="flex-1 px-3 py-1.5 rounded-lg bg-ink-50 text-sm border border-ink-200/60 focus:ring-2 focus:ring-accent-300 outline-none"
                       autoFocus
                     />
                     <button
                       onClick={handleUpdate}
-                      className="text-sage-500 text-xs font-medium"
+                      className="text-accent-500 text-xs font-semibold"
                     >
                       Save
                     </button>
                     <button
                       onClick={() => setEditingId(null)}
-                      className="text-warmgray-400 text-xs"
+                      className="text-ink-400 text-xs"
                     >
                       Cancel
                     </button>
@@ -107,13 +107,13 @@ export default function MealCard({
                   <div className="flex items-center justify-between group">
                     <button
                       onClick={() => startEdit(meal)}
-                      className="text-sm text-earth-700 text-left hover:text-sage-600 transition-colors"
+                      className="text-sm text-ink-700 text-left hover:text-accent-600 transition-colors"
                     >
                       {meal.note}
                     </button>
                     <button
                       onClick={() => handleDelete(meal.id)}
-                      className="text-warmgray-200 group-hover:text-red-400 text-xs transition-colors ml-2"
+                      className="text-ink-200 group-hover:text-red-400 text-xs transition-colors ml-2"
                     >
                       ×
                     </button>
@@ -131,19 +131,19 @@ export default function MealCard({
                   onChange={(e) => setNoteText(e.target.value)}
                   onKeyDown={(e) => e.key === "Enter" && handleAdd()}
                   placeholder={`What'd you have?`}
-                  className="flex-1 px-3 py-1.5 rounded-lg bg-warmgray-50 text-sm border-0 focus:ring-2 focus:ring-sage-300 outline-none"
+                  className="flex-1 px-3 py-1.5 rounded-lg bg-ink-50 text-sm border border-ink-200/60 focus:ring-2 focus:ring-accent-300 outline-none"
                   autoFocus
                 />
                 <button
                   onClick={handleAdd}
                   disabled={!noteText.trim()}
-                  className="text-sage-500 text-xs font-medium disabled:opacity-40"
+                  className="text-accent-500 text-xs font-semibold disabled:opacity-40"
                 >
                   Add
                 </button>
                 <button
                   onClick={() => { setAddingSlot(null); setNoteText(""); }}
-                  className="text-warmgray-400 text-xs"
+                  className="text-ink-400 text-xs"
                 >
                   Cancel
                 </button>
@@ -151,7 +151,7 @@ export default function MealCard({
             ) : (
               <button
                 onClick={() => { setAddingSlot(slot.id); setNoteText(""); }}
-                className="ml-6 text-xs text-warmgray-300 hover:text-sage-500 transition-colors mt-0.5"
+                className="ml-6 text-xs text-ink-300 hover:text-accent-500 transition-colors mt-0.5 font-medium"
               >
                 + Add
               </button>

@@ -45,10 +45,10 @@ export default function WeightChart() {
           <button
             key={r}
             onClick={() => setRange(r)}
-            className={`px-3 py-1 rounded-lg text-xs font-medium transition-colors ${
+            className={`px-3 py-1 rounded-lg text-xs font-semibold transition-all ${
               range === r
-                ? "bg-earth-500 text-white"
-                : "bg-warmgray-100 text-warmgray-500 hover:bg-warmgray-200"
+                ? "bg-accent-500 text-white shadow-glow"
+                : "bg-ink-100 text-ink-500 hover:bg-ink-200"
             }`}
           >
             {r}d
@@ -57,7 +57,7 @@ export default function WeightChart() {
       </div>
 
       {chartData.length < 2 ? (
-        <p className="text-center text-warmgray-400 text-sm py-8">
+        <p className="text-center text-ink-400 text-sm py-8">
           Need at least 2 entries to show trend
         </p>
       ) : (
@@ -65,13 +65,13 @@ export default function WeightChart() {
           <LineChart data={chartData}>
             <XAxis
               dataKey="date"
-              tick={{ fontSize: 11, fill: "#948D7E" }}
+              tick={{ fontSize: 11, fill: "#94A3B8" }}
               axisLine={false}
               tickLine={false}
             />
             <YAxis
               domain={[minW, maxW]}
-              tick={{ fontSize: 11, fill: "#948D7E" }}
+              tick={{ fontSize: 11, fill: "#94A3B8" }}
               axisLine={false}
               tickLine={false}
               width={40}
@@ -79,18 +79,19 @@ export default function WeightChart() {
             <Tooltip
               contentStyle={{
                 backgroundColor: "#fff",
-                border: "1px solid #E2DFD8",
+                border: "1px solid #E2E8F0",
                 borderRadius: "12px",
                 fontSize: "13px",
+                boxShadow: "0 4px 16px rgba(15,23,42,0.06)",
               }}
             />
             <Line
               type="monotone"
               dataKey="weight"
-              stroke="#5E8350"
-              strokeWidth={2}
-              dot={{ r: 3, fill: "#5E8350" }}
-              activeDot={{ r: 5, fill: "#5E8350" }}
+              stroke="#6366F1"
+              strokeWidth={2.5}
+              dot={{ r: 3, fill: "#6366F1" }}
+              activeDot={{ r: 5, fill: "#6366F1", stroke: "#EEF2FF", strokeWidth: 2 }}
             />
           </LineChart>
         </ResponsiveContainer>

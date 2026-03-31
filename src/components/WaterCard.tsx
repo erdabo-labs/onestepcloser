@@ -36,19 +36,19 @@ export default function WaterCard({
   return (
     <div className="card slide-up">
       <div className="flex items-center justify-between mb-3">
-        <h2 className="font-display font-semibold text-lg">💧 Water</h2>
-        <span className={`text-sm font-medium ${isComplete ? "text-sage-500" : "text-warmgray-400"}`}>
+        <h2 className="font-display font-semibold text-lg text-ink-800">💧 Water</h2>
+        <span className={`text-sm font-semibold tabular-nums ${isComplete ? "text-emerald-500" : "text-ink-400"}`}>
           {water}/{goal} glasses
         </span>
       </div>
 
       {/* Progress bar */}
-      <div className="w-full h-3 bg-warmgray-100 rounded-full overflow-hidden mb-4">
+      <div className="w-full h-2.5 bg-ink-100 rounded-full overflow-hidden mb-4">
         <div
           className="h-full rounded-full transition-all duration-500 ease-out"
           style={{
             width: `${percentage}%`,
-            backgroundColor: isComplete ? "#5E8350" : "#7AB3D4",
+            backgroundColor: isComplete ? "#10B981" : "#38BDF8",
           }}
         />
       </div>
@@ -57,15 +57,15 @@ export default function WaterCard({
       <div className="flex items-center gap-3">
         <button
           onClick={handleTap}
-          className={`flex-1 py-4 rounded-xl bg-blue-50 hover:bg-blue-100 active:bg-blue-200 transition-colors text-center scale-tap ${animating ? "pop" : ""}`}
+          className={`flex-1 py-4 rounded-2xl bg-sky-50 hover:bg-sky-100 active:bg-sky-200 transition-colors text-center scale-tap border border-sky-200/50 ${animating ? "pop" : ""}`}
         >
           <span className="text-2xl">💧</span>
-          <span className="block text-xs text-warmgray-500 mt-1">Tap to add</span>
+          <span className="block text-xs text-ink-400 mt-1">Tap to add</span>
         </button>
         {water > 0 && (
           <button
             onClick={handleUndo}
-            className="px-4 py-4 rounded-xl bg-warmgray-50 hover:bg-warmgray-100 transition-colors text-warmgray-400 text-sm scale-tap"
+            className="px-4 py-4 rounded-2xl bg-ink-50 hover:bg-ink-100 transition-colors text-ink-400 text-sm font-medium scale-tap border border-ink-200/50"
           >
             Undo
           </button>
@@ -73,7 +73,7 @@ export default function WaterCard({
       </div>
 
       {isComplete && (
-        <p className="text-center text-sage-500 text-sm mt-3 font-medium fade-in">
+        <p className="text-center text-emerald-500 text-sm mt-3 font-semibold fade-in">
           Goal reached! Nice work 💪
         </p>
       )}

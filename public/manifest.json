@@ -4,8 +4,8 @@
   "description": "Get back to basics. Track your daily habits.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#FEFDF8",
-  "theme_color": "#FEFDF8",
+  "background_color": "#F8FAFC",
+  "theme_color": "#F8FAFC",
   "orientation": "portrait",
   "icons": [
     {
