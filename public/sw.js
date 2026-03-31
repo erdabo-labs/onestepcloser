@@ -1,4 +1,4 @@
-const CACHE_NAME = "dailyground-v1";
+const CACHE_NAME = "onestepcloser-v1";
 const PRECACHE_URLS = ["/", "/manifest.json"];
 
 self.addEventListener("install", (event) => {
