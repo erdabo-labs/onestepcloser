@@ -3,13 +3,13 @@ import ServiceWorkerRegistrar from "@/components/ServiceWorkerRegistrar";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "DailyGround",
+  title: "onestepcloser",
   description: "Get back to basics. Track your daily habits.",
   manifest: "/manifest.json",
   appleWebApp: {
     capable: true,
     statusBarStyle: "default",
-    title: "DailyGround",
+    title: "onestepcloser",
   },
 };
 

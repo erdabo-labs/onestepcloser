@@ -1,6 +1,6 @@
 {
-  "name": "DailyGround",
-  "short_name": "DailyGround",
+  "name": "onestepcloser",
+  "short_name": "onestepcloser",
   "description": "Get back to basics. Track your daily habits.",
   "start_url": "/",
   "display": "standalone",

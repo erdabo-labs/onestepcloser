@@ -63,7 +63,7 @@ export default function TodayView() {
       {/* Header */}
       <div className="text-center mb-6">
         <h1 className="font-display text-2xl font-bold text-earth-800">
-          DailyGround
+          one<span className="text-sage-500">step</span>closer
         </h1>
         <p className="text-warmgray-500 text-sm mt-1">{formatDate(date)}</p>
         {streak > 0 && (

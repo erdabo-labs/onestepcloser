@@ -1,4 +1,4 @@
--- DailyGround migration
+-- onestepcloser migration
 -- Run this against your existing Supabase project
 -- All tables prefixed with dg_ to avoid collisions
 

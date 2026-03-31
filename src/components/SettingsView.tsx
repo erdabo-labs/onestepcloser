@@ -85,9 +85,9 @@ export default function SettingsView() {
       <div className="card">
         <h3 className="font-display font-semibold text-earth-700 mb-2">About</h3>
         <p className="text-sm text-warmgray-500 leading-relaxed">
-          DailyGround is about getting back to basics — building ground-level
-          habits, one day at a time. Track water, walks, meals, and weight.
-          That&apos;s it. No noise.
+          one<span className="text-sage-500 font-medium">step</span>closer
+          is about getting back to basics — building habits one day at a time.
+          Track water, walks, meals, and weight. That&apos;s it. No noise.
         </p>
         <p className="text-xs text-warmgray-300 mt-3">v0.1.0</p>
       </div>
