@@ -95,34 +95,34 @@ export default function HistoryView() {
 
   return (
     <div className="space-y-4 fade-in">
-      <h1 className="font-display text-2xl font-bold text-earth-800 text-center">
+      <h1 className="font-display text-2xl font-bold text-ink-900 text-center tracking-tight">
         📊 History
       </h1>
 
       {/* Weekly summary */}
       <div className="card">
-        <h3 className="text-xs font-medium text-warmgray-400 uppercase tracking-wide mb-2">
+        <h3 className="text-xs font-semibold text-ink-400 uppercase tracking-wide mb-3">
           Last 7 Days
         </h3>
         <div className="grid grid-cols-3 gap-3 text-center">
-          <div>
-            <p className="text-xl font-display font-bold text-sage-600">{last7WalkDays}</p>
-            <p className="text-xs text-warmgray-400">Days walked</p>
+          <div className="bg-accent-50 rounded-xl py-3 border border-accent-100/60">
+            <p className="text-xl font-display font-bold text-accent-600">{last7WalkDays}</p>
+            <p className="text-xs text-ink-400 mt-0.5">Days walked</p>
           </div>
-          <div>
-            <p className="text-xl font-display font-bold text-sage-600">{last7WalkMin}</p>
-            <p className="text-xs text-warmgray-400">Walk mins</p>
+          <div className="bg-accent-50 rounded-xl py-3 border border-accent-100/60">
+            <p className="text-xl font-display font-bold text-accent-600">{last7WalkMin}</p>
+            <p className="text-xs text-ink-400 mt-0.5">Walk mins</p>
           </div>
-          <div>
-            <p className="text-xl font-display font-bold text-sage-600">{avgWater}</p>
-            <p className="text-xs text-warmgray-400">Avg water</p>
+          <div className="bg-accent-50 rounded-xl py-3 border border-accent-100/60">
+            <p className="text-xl font-display font-bold text-accent-600">{avgWater}</p>
+            <p className="text-xs text-ink-400 mt-0.5">Avg water</p>
           </div>
         </div>
         {weights.length >= 2 && (
-          <div className="mt-3 pt-3 border-t border-warmgray-100 text-center">
-            <p className="text-xs text-warmgray-400">
+          <div className="mt-3 pt-3 border-t border-ink-100 text-center">
+            <p className="text-xs text-ink-400">
               Weight trend:{" "}
-              <span className="font-medium text-earth-600">
+              <span className="font-semibold text-ink-700">
                 {weights[0].weight} → {weights[weights.length - 1].weight} lbs
               </span>
             </p>
@@ -135,14 +135,14 @@ export default function HistoryView() {
         <div className="flex items-center justify-between mb-4">
           <button
             onClick={prevMonth}
-            className="p-2 rounded-lg hover:bg-warmgray-100 transition-colors text-warmgray-500"
+            className="p-2 rounded-xl hover:bg-ink-100 transition-colors text-ink-500 font-medium"
           >
             ←
           </button>
-          <h3 className="font-display font-semibold text-earth-700">{monthName}</h3>
+          <h3 className="font-display font-semibold text-ink-800">{monthName}</h3>
           <button
             onClick={nextMonth}
-            className="p-2 rounded-lg hover:bg-warmgray-100 transition-colors text-warmgray-500"
+            className="p-2 rounded-xl hover:bg-ink-100 transition-colors text-ink-500 font-medium"
           >
             →
           </button>
@@ -151,7 +151,7 @@ export default function HistoryView() {
         {/* Day headers */}
         <div className="grid grid-cols-7 gap-1 mb-1">
           {["S", "M", "T", "W", "T", "F", "S"].map((d, i) => (
-            <div key={i} className="text-center text-xs text-warmgray-400 font-medium py-1">
+            <div key={i} className="text-center text-xs text-ink-400 font-semibold py-1">
               {d}
             </div>
           ))}
@@ -173,17 +173,17 @@ export default function HistoryView() {
               <button
                 key={day}
                 onClick={() => setSelectedDate(isSelected ? null : dateStr)}
-                className={`aspect-square flex flex-col items-center justify-center rounded-lg text-sm transition-colors relative ${
+                className={`aspect-square flex flex-col items-center justify-center rounded-xl text-sm transition-all relative ${
                   isSelected
-                    ? "bg-sage-500 text-white"
+                    ? "bg-accent-500 text-white shadow-glow font-semibold"
                     : isToday
-                    ? "bg-sage-50 text-sage-700 font-medium"
-                    : "hover:bg-warmgray-50 text-earth-700"
+                    ? "bg-accent-50 text-accent-700 font-semibold border border-accent-200/60"
+                    : "hover:bg-ink-50 text-ink-700"
                 }`}
               >
                 {day}
                 {active && !isSelected && (
-                  <span className="absolute bottom-0.5 w-1 h-1 rounded-full bg-sage-400" />
+                  <span className="absolute bottom-0.5 w-1 h-1 rounded-full bg-accent-400" />
                 )}
               </button>
             );
@@ -194,20 +194,20 @@ export default function HistoryView() {
       {/* Selected day detail */}
       {selectedDate && (
         <div className="card fade-in">
-          <h3 className="font-display font-semibold text-earth-700 mb-3">
+          <h3 className="font-display font-semibold text-ink-800 mb-3">
             {formatDate(selectedDate)}
           </h3>
 
           <div className="space-y-2 text-sm">
             <div className="flex items-center gap-2">
               <span>💧</span>
-              <span className="text-warmgray-600">
+              <span className="text-ink-600">
                 {selLog ? `${selLog.water} glasses` : "No water logged"}
               </span>
             </div>
             <div className="flex items-center gap-2">
               <span>🚶</span>
-              <span className="text-warmgray-600">
+              <span className="text-ink-600">
                 {selWalks.length > 0
                   ? `${selWalks.reduce((s, w) => s + w.duration, 0)} min (${selWalks.length} walk${selWalks.length > 1 ? "s" : ""})`
                   : "No walks"}
@@ -215,11 +215,11 @@ export default function HistoryView() {
             </div>
             <div className="flex items-start gap-2">
               <span>🍽️</span>
-              <div className="text-warmgray-600">
+              <div className="text-ink-600">
                 {selMeals.length > 0 ? (
                   selMeals.map((m) => (
                     <p key={m.id}>
-                      <span className="text-warmgray-400 text-xs capitalize">{m.slot}:</span>{" "}
+                      <span className="text-ink-400 text-xs capitalize font-medium">{m.slot}:</span>{" "}
                       {m.note}
                     </p>
                   ))
