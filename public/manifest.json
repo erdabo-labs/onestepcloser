@@ -1,0 +1,18 @@
+{
+  "name": "DailyGround",
+  "short_name": "DailyGround",
+  "description": "Get back to basics. Track your daily habits.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FEFDF8",
+  "theme_color": "#FEFDF8",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
